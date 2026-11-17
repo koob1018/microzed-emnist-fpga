@@ -1,0 +1,70 @@
+EMNIST 原始课程示例诊断 — 2026-11-06
+================================================
+结论
+这次 input_0 的预测不符是提供模型的可复现误分类。未发现本机编译、
+原始 C++ 推理实现或输入方向错误导致该现象的证据。
+不能凭单张有歧义的图片证明人工标签绝对正确；没有发现数据损坏或系统性标签错位。
+
+1. 原件检查
+课程 ZIP 中的 input_0.h、model_data.hh、.tflite、run_nn.hh、test_setup_info.h
+与工作区文件逐字节一致。没有修改课程源代码或标签来使测试通过。
+model_data.hh 中的模型字节数组与 .tflite 文件完全一致。
+模型 SHA256：ab692fae141d25b0decb97713e0cc413e26697739e34cefebd273d00105c0aca
+
+2. 模型接口
+输入 uint8 [1,28,28,1]，784 bytes，量化 scale=0.007843137718737125，zero_point=127。
+输出 float32 [1,36]。直接复制课程的 uint8 像素符合模型输入接口。
+所有 1000 个输入头文件都包含恰好 784 个 0..255 像素。
+独立诊断中的 AllocateTensors 与每次 Invoke 均成功；TFLM arena 18432 bytes。
+
+3. 三路对照（同一组课程原始 1000 张输入）
+课程 TFLM，GCC 10.3.1，-O0：908/1000，90.8%。
+课程 TFLM，GCC 10.3.1，-O2：908/1000，90.8%。
+独立 ai-edge-litert 2.3.0，BUILTIN_REF 单线程：908/1000，90.8%。
+两种 C++ 配置与独立运行库的 36000 个输出值全部一致，最大绝对差为 0。
+O0 复用了先前原课程构建的库对象；O2 重新编译所有库源文件。
+批量诊断 harness 使用相同课程模型、算子注册和 arena 大小；只新增输入文件读取与 CSV 输出。
+上述证据排除了本次预测差异由所测编译优化设置或 C++ 运行库实现造成。
+这不等于验证未来所有板端编译设置；板端部署仍需与此数值基线对照。
+
+4. 样本 0
+课程标签：18，按模型的 0..9、A..Z 顺序为字母 I。
+预测类别：1，数字 1；输出分数 0.92578125。
+标签类别 18 的分数：0.0703125。
+input_0.png 可看到其笔画近似一条斜竖线，I 与 1 存在形状歧义。
+不能为提高准确率而把原始标签改为模型预测。
+
+5. 输入方向对照
+原始输入：908/1000 正确。
+把每张图的高宽转置后：151/1000 正确。
+所以不应为修正单个样本而给整个数据集加转置。
+
+6. 外部参考
+ST 模型卡说明了 uint8 输入、float32 36 类输出，以及官方 INT8 Top-1 91.47%。
+官方测试集与课程的 1000 张子集不同，两个百分比不能当成完全相同的测试。
+https://huggingface.co/STMicroelectronics/st_mnistv1/blob/main/README.md
+独立运行库：Google ai-edge-litert 2.3.0（PyPI），位于项目隔离虚拟环境。
+https://pypi.org/project/ai-edge-litert/2.3.0/
+
+复现（fpga 工作区，PowerShell）
+./project/.venv-diagnostics/Scripts/python.exe project/scripts/diagnose_emnist.py
+./project/.venv-diagnostics/Scripts/python.exe project/scripts/compare_emnist_builds.py
+若环境不存在：python -m venv project/.venv-diagnostics
+./project/.venv-diagnostics/Scripts/python.exe -m pip install ai-edge-litert==2.3.0 numpy==2.4.3
+还需要原先本机 g++，以及 build_host_baseline.py 的构建产物（缺少 O0 对象时诊断脚本会重新编译）。
+
+证据文件
+independent-results.json：独立运行库接口、分数、全部错误样本列表。
+compiler-comparison.json：两种优化配置的准确率、最大数值差。
+tflm-O0.csv / tflm-O2.csv：1000 x 36 的原始 C++ 输出。
+litert_outputs.npy：独立运行库输出。
+dataset.npz / inputs.bin：从课程头文件提取的像素与标签/二进制输入。
+input_0.png：样本0的灰度图，未改动输入像素。
+
+课程下载方式
+PS-only 阶段主要运行 ARM 应用；是否还要 PL 配置取决于硬件设计和已建立的运行环境。
+使用 DMA/加速器后，PL .bit 与基于该设计 XSA/BSP 构建的 ARM .elf 必须匹配。
+首次启动常见顺序是配置硬件、完成必要初始化，再运行 ARM 应用；GUI 可把这些步骤组合。
+仅修改软件且硬件保持有效时可只更新 ARM；硬件地址或接口改变时需同步更新相关软件。
+“一起下载”只是操作方式，不会自动修复地址映射、DMA 配置或数据格式不匹配。
+当前 USB 工具仍是专用演示，通用课程 ELF 的加载/初始化适配尚未实现。

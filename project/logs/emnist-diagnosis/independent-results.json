@@ -1,0 +1,532 @@
+{
+  "model_sha256": "ab692fae141d25b0decb97713e0cc413e26697739e34cefebd273d00105c0aca",
+  "embedded_model_identical": true,
+  "runtime": "ai-edge-litert 2.3.0 BUILTIN_REF, single thread",
+  "input": {
+    "dtype": "<class 'numpy.uint8'>",
+    "shape": [
+      1,
+      28,
+      28,
+      1
+    ],
+    "quantization": [
+      0.007843137718737125,
+      127
+    ]
+  },
+  "output": {
+    "dtype": "<class 'numpy.float32'>",
+    "shape": [
+      1,
+      36
+    ]
+  },
+  "samples": 1000,
+  "correct_original": 908,
+  "correct_transposed": 151,
+  "sample0": {
+    "label": 18,
+    "prediction": 1,
+    "scores": [
+      0.0,
+      0.92578125,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0703125,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "mismatches": [
+    {
+      "sample": 0,
+      "label": 18,
+      "prediction": 1
+    },
+    {
+      "sample": 18,
+      "label": 18,
+      "prediction": 1
+    },
+    {
+      "sample": 19,
+      "label": 18,
+      "prediction": 1
+    },
+    {
+      "sample": 31,
+      "label": 24,
+      "prediction": 0
+    },
+    {
+      "sample": 32,
+      "label": 24,
+      "prediction": 0
+    },
+    {
+      "sample": 42,
+      "label": 29,
+      "prediction": 7
+    },
+    {
+      "sample": 48,
+      "label": 0,
+      "prediction": 24
+    },
+    {
+      "sample": 79,
+      "label": 28,
+      "prediction": 5
+    },
+    {
+      "sample": 81,
+      "label": 14,
+      "prediction": 16
+    },
+    {
+      "sample": 83,
+      "label": 34,
+      "prediction": 4
+    },
+    {
+      "sample": 91,
+      "label": 19,
+      "prediction": 30
+    },
+    {
+      "sample": 100,
+      "label": 32,
+      "prediction": 23
+    },
+    {
+      "sample": 114,
+      "label": 24,
+      "prediction": 0
+    },
+    {
+      "sample": 134,
+      "label": 31,
+      "prediction": 0
+    },
+    {
+      "sample": 150,
+      "label": 24,
+      "prediction": 0
+    },
+    {
+      "sample": 151,
+      "label": 24,
+      "prediction": 0
+    },
+    {
+      "sample": 161,
+      "label": 0,
+      "prediction": 24
+    },
+    {
+      "sample": 167,
+      "label": 24,
+      "prediction": 0
+    },
+    {
+      "sample": 189,
+      "label": 24,
+      "prediction": 8
+    },
+    {
+      "sample": 196,
+      "label": 18,
+      "prediction": 1
+    },
+    {
+      "sample": 201,
+      "label": 24,
+      "prediction": 0
+    },
+    {
+      "sample": 211,
+      "label": 0,
+      "prediction": 24
+    },
+    {
+      "sample": 231,
+      "label": 18,
+      "prediction": 1
+    },
+    {
+      "sample": 232,
+      "label": 24,
+      "prediction": 0
+    },
+    {
+      "sample": 234,
+      "label": 24,
+      "prediction": 0
+    },
+    {
+      "sample": 238,
+      "label": 24,
+      "prediction": 0
+    },
+    {
+      "sample": 240,
+      "label": 24,
+      "prediction": 0
+    },
+    {
+      "sample": 248,
+      "label": 34,
+      "prediction": 33
+    },
+    {
+      "sample": 258,
+      "label": 0,
+      "prediction": 24
+    },
+    {
+      "sample": 292,
+      "label": 18,
+      "prediction": 1
+    },
+    {
+      "sample": 305,
+      "label": 24,
+      "prediction": 0
+    },
+    {
+      "sample": 330,
+      "label": 18,
+      "prediction": 1
+    },
+    {
+      "sample": 358,
+      "label": 18,
+      "prediction": 1
+    },
+    {
+      "sample": 362,
+      "label": 28,
+      "prediction": 19
+    },
+    {
+      "sample": 385,
+      "label": 0,
+      "prediction": 24
+    },
+    {
+      "sample": 387,
+      "label": 24,
+      "prediction": 0
+    },
+    {
+      "sample": 396,
+      "label": 18,
+      "prediction": 1
+    },
+    {
+      "sample": 398,
+      "label": 24,
+      "prediction": 0
+    },
+    {
+      "sample": 405,
+      "label": 16,
+      "prediction": 6
+    },
+    {
+      "sample": 411,
+      "label": 0,
+      "prediction": 24
+    },
+    {
+      "sample": 416,
+      "label": 34,
+      "prediction": 4
+    },
+    {
+      "sample": 446,
+      "label": 18,
+      "prediction": 1
+    },
+    {
+      "sample": 454,
+      "label": 18,
+      "prediction": 1
+    },
+    {
+      "sample": 464,
+      "label": 24,
+      "prediction": 0
+    },
+    {
+      "sample": 466,
+      "label": 9,
+      "prediction": 34
+    },
+    {
+      "sample": 468,
+      "label": 0,
+      "prediction": 12
+    },
+    {
+      "sample": 470,
+      "label": 32,
+      "prediction": 30
+    },
+    {
+      "sample": 505,
+      "label": 34,
+      "prediction": 5
+    },
+    {
+      "sample": 507,
+      "label": 18,
+      "prediction": 1
+    },
+    {
+      "sample": 510,
+      "label": 18,
+      "prediction": 1
+    },
+    {
+      "sample": 517,
+      "label": 26,
+      "prediction": 9
+    },
+    {
+      "sample": 529,
+      "label": 18,
+      "prediction": 1
+    },
+    {
+      "sample": 536,
+      "label": 24,
+      "prediction": 0
+    },
+    {
+      "sample": 555,
+      "label": 1,
+      "prediction": 18
+    },
+    {
+      "sample": 561,
+      "label": 0,
+      "prediction": 24
+    },
+    {
+      "sample": 564,
+      "label": 18,
+      "prediction": 1
+    },
+    {
+      "sample": 572,
+      "label": 30,
+      "prediction": 20
+    },
+    {
+      "sample": 573,
+      "label": 24,
+      "prediction": 0
+    },
+    {
+      "sample": 576,
+      "label": 24,
+      "prediction": 0
+    },
+    {
+      "sample": 593,
+      "label": 24,
+      "prediction": 0
+    },
+    {
+      "sample": 612,
+      "label": 24,
+      "prediction": 0
+    },
+    {
+      "sample": 613,
+      "label": 19,
+      "prediction": 1
+    },
+    {
+      "sample": 634,
+      "label": 25,
+      "prediction": 23
+    },
+    {
+      "sample": 658,
+      "label": 8,
+      "prediction": 28
+    },
+    {
+      "sample": 683,
+      "label": 28,
+      "prediction": 8
+    },
+    {
+      "sample": 733,
+      "label": 24,
+      "prediction": 0
+    },
+    {
+      "sample": 738,
+      "label": 35,
+      "prediction": 2
+    },
+    {
+      "sample": 740,
+      "label": 24,
+      "prediction": 0
+    },
+    {
+      "sample": 746,
+      "label": 0,
+      "prediction": 12
+    },
+    {
+      "sample": 748,
+      "label": 24,
+      "prediction": 0
+    },
+    {
+      "sample": 763,
+      "label": 2,
+      "prediction": 8
+    },
+    {
+      "sample": 770,
+      "label": 35,
+      "prediction": 2
+    },
+    {
+      "sample": 771,
+      "label": 18,
+      "prediction": 1
+    },
+    {
+      "sample": 791,
+      "label": 24,
+      "prediction": 0
+    },
+    {
+      "sample": 806,
+      "label": 24,
+      "prediction": 0
+    },
+    {
+      "sample": 825,
+      "label": 0,
+      "prediction": 24
+    },
+    {
+      "sample": 837,
+      "label": 35,
+      "prediction": 2
+    },
+    {
+      "sample": 848,
+      "label": 24,
+      "prediction": 0
+    },
+    {
+      "sample": 851,
+      "label": 18,
+      "prediction": 1
+    },
+    {
+      "sample": 875,
+      "label": 24,
+      "prediction": 0
+    },
+    {
+      "sample": 897,
+      "label": 24,
+      "prediction": 0
+    },
+    {
+      "sample": 902,
+      "label": 21,
+      "prediction": 1
+    },
+    {
+      "sample": 917,
+      "label": 18,
+      "prediction": 1
+    },
+    {
+      "sample": 940,
+      "label": 24,
+      "prediction": 0
+    },
+    {
+      "sample": 945,
+      "label": 24,
+      "prediction": 0
+    },
+    {
+      "sample": 958,
+      "label": 1,
+      "prediction": 18
+    },
+    {
+      "sample": 960,
+      "label": 24,
+      "prediction": 0
+    },
+    {
+      "sample": 964,
+      "label": 31,
+      "prediction": 30
+    },
+    {
+      "sample": 974,
+      "label": 0,
+      "prediction": 24
+    },
+    {
+      "sample": 976,
+      "label": 18,
+      "prediction": 1
+    },
+    {
+      "sample": 982,
+      "label": 18,
+      "prediction": 1
+    },
+    {
+      "sample": 991,
+      "label": 0,
+      "prediction": 24
+    }
+  ]
+}

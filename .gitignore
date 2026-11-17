@@ -1,0 +1,26 @@
+# Local course dependencies and tool outputs
+project/source/
+**/build/
+**/__pycache__/
+*.py[cod]
+.venv*/
+.pytest_cache/
+.Xil/
+.srcs/
+*.jou
+*.pb
+*.wdb
+*.zip
+*.bit
+*.xsa
+*.elf
+*.bin
+# Never publish downloaded course sessions or credentials
+.env
+.env.*
+*download-session*
+*.pem
+*.key
+
+# Unused reference board
+project/boards/minized_reference/

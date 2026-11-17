@@ -1,0 +1,434 @@
+{
+  "status": "PASS",
+  "captured_utc": "2026-11-16T15:41:05.792209+00:00",
+  "port": "COM4",
+  "path": "DDR -> AXI DMA MM2S -> AXIS FIFO -> AXI DMA S2MM -> DDR",
+  "dma_base": "0x40400000",
+  "fclk0_nominal_hz": 100000000,
+  "software_only": false,
+  "cases": [
+    {
+      "index": 0,
+      "bytes": 1,
+      "offset": 0,
+      "delayed_receiver": false,
+      "fnv1a": "050c5d1f"
+    },
+    {
+      "index": 1,
+      "bytes": 2,
+      "offset": 0,
+      "delayed_receiver": false,
+      "fnv1a": "d11ebca3"
+    },
+    {
+      "index": 2,
+      "bytes": 3,
+      "offset": 0,
+      "delayed_receiver": false,
+      "fnv1a": "ee80d8b6"
+    },
+    {
+      "index": 3,
+      "bytes": 4,
+      "offset": 0,
+      "delayed_receiver": false,
+      "fnv1a": "95a539de"
+    },
+    {
+      "index": 4,
+      "bytes": 7,
+      "offset": 0,
+      "delayed_receiver": false,
+      "fnv1a": "462a7c27"
+    },
+    {
+      "index": 5,
+      "bytes": 31,
+      "offset": 0,
+      "delayed_receiver": false,
+      "fnv1a": "95405c98"
+    },
+    {
+      "index": 6,
+      "bytes": 64,
+      "offset": 0,
+      "delayed_receiver": false,
+      "fnv1a": "80ff4cc5"
+    },
+    {
+      "index": 7,
+      "bytes": 255,
+      "offset": 0,
+      "delayed_receiver": false,
+      "fnv1a": "396cc5e0"
+    },
+    {
+      "index": 8,
+      "bytes": 784,
+      "offset": 0,
+      "delayed_receiver": false,
+      "fnv1a": "3f07b505"
+    },
+    {
+      "index": 9,
+      "bytes": 3136,
+      "offset": 0,
+      "delayed_receiver": false,
+      "fnv1a": "2a39e285"
+    },
+    {
+      "index": 10,
+      "bytes": 4608,
+      "offset": 0,
+      "delayed_receiver": false,
+      "fnv1a": "f545f7c5"
+    },
+    {
+      "index": 11,
+      "bytes": 6272,
+      "offset": 0,
+      "delayed_receiver": false,
+      "fnv1a": "4603b6a1"
+    },
+    {
+      "index": 12,
+      "bytes": 28224,
+      "offset": 0,
+      "delayed_receiver": false,
+      "fnv1a": "8ba2c2c5"
+    },
+    {
+      "index": 13,
+      "bytes": 65536,
+      "offset": 0,
+      "delayed_receiver": false,
+      "fnv1a": "1dc99dc5"
+    },
+    {
+      "index": 14,
+      "bytes": 1,
+      "offset": 1,
+      "delayed_receiver": false,
+      "fnv1a": "0b0c6691"
+    },
+    {
+      "index": 15,
+      "bytes": 2,
+      "offset": 1,
+      "delayed_receiver": false,
+      "fnv1a": "48915eec"
+    },
+    {
+      "index": 16,
+      "bytes": 3,
+      "offset": 1,
+      "delayed_receiver": false,
+      "fnv1a": "4ab0f7b7"
+    },
+    {
+      "index": 17,
+      "bytes": 4,
+      "offset": 1,
+      "delayed_receiver": false,
+      "fnv1a": "e3160fb1"
+    },
+    {
+      "index": 18,
+      "bytes": 7,
+      "offset": 1,
+      "delayed_receiver": false,
+      "fnv1a": "194973da"
+    },
+    {
+      "index": 19,
+      "bytes": 31,
+      "offset": 1,
+      "delayed_receiver": false,
+      "fnv1a": "9c72f0d9"
+    },
+    {
+      "index": 20,
+      "bytes": 64,
+      "offset": 1,
+      "delayed_receiver": false,
+      "fnv1a": "dfde6ac5"
+    },
+    {
+      "index": 21,
+      "bytes": 255,
+      "offset": 1,
+      "delayed_receiver": false,
+      "fnv1a": "bdc699b8"
+    },
+    {
+      "index": 22,
+      "bytes": 784,
+      "offset": 1,
+      "delayed_receiver": false,
+      "fnv1a": "7ef27d85"
+    },
+    {
+      "index": 23,
+      "bytes": 3136,
+      "offset": 1,
+      "delayed_receiver": false,
+      "fnv1a": "82b7156f"
+    },
+    {
+      "index": 24,
+      "bytes": 4608,
+      "offset": 1,
+      "delayed_receiver": false,
+      "fnv1a": "6d4a45c5"
+    },
+    {
+      "index": 25,
+      "bytes": 6272,
+      "offset": 1,
+      "delayed_receiver": false,
+      "fnv1a": "51f8eb45"
+    },
+    {
+      "index": 26,
+      "bytes": 28224,
+      "offset": 1,
+      "delayed_receiver": false,
+      "fnv1a": "3c5f1585"
+    },
+    {
+      "index": 27,
+      "bytes": 65536,
+      "offset": 1,
+      "delayed_receiver": true,
+      "fnv1a": "f24ec274"
+    },
+    {
+      "index": 28,
+      "bytes": 1,
+      "offset": 2,
+      "delayed_receiver": false,
+      "fnv1a": "050c5d1f"
+    },
+    {
+      "index": 29,
+      "bytes": 2,
+      "offset": 2,
+      "delayed_receiver": false,
+      "fnv1a": "d11ebca3"
+    },
+    {
+      "index": 30,
+      "bytes": 3,
+      "offset": 2,
+      "delayed_receiver": false,
+      "fnv1a": "eccc1e92"
+    },
+    {
+      "index": 31,
+      "bytes": 4,
+      "offset": 2,
+      "delayed_receiver": false,
+      "fnv1a": "b1f72ed8"
+    },
+    {
+      "index": 32,
+      "bytes": 7,
+      "offset": 2,
+      "delayed_receiver": false,
+      "fnv1a": "462a7c27"
+    },
+    {
+      "index": 33,
+      "bytes": 31,
+      "offset": 2,
+      "delayed_receiver": false,
+      "fnv1a": "95405c98"
+    },
+    {
+      "index": 34,
+      "bytes": 64,
+      "offset": 2,
+      "delayed_receiver": false,
+      "fnv1a": "4f791845"
+    },
+    {
+      "index": 35,
+      "bytes": 255,
+      "offset": 2,
+      "delayed_receiver": false,
+      "fnv1a": "a7d10788"
+    },
+    {
+      "index": 36,
+      "bytes": 784,
+      "offset": 2,
+      "delayed_receiver": false,
+      "fnv1a": "3f07b505"
+    },
+    {
+      "index": 37,
+      "bytes": 3136,
+      "offset": 2,
+      "delayed_receiver": false,
+      "fnv1a": "2a39e285"
+    },
+    {
+      "index": 38,
+      "bytes": 4608,
+      "offset": 2,
+      "delayed_receiver": false,
+      "fnv1a": "12f655c5"
+    },
+    {
+      "index": 39,
+      "bytes": 6272,
+      "offset": 2,
+      "delayed_receiver": false,
+      "fnv1a": "efd7b8f3"
+    },
+    {
+      "index": 40,
+      "bytes": 28224,
+      "offset": 2,
+      "delayed_receiver": false,
+      "fnv1a": "8ba2c2c5"
+    },
+    {
+      "index": 41,
+      "bytes": 65536,
+      "offset": 2,
+      "delayed_receiver": false,
+      "fnv1a": "1dc99dc5"
+    },
+    {
+      "index": 42,
+      "bytes": 1,
+      "offset": 3,
+      "delayed_receiver": false,
+      "fnv1a": "2f0c9f3d"
+    },
+    {
+      "index": 43,
+      "bytes": 2,
+      "offset": 3,
+      "delayed_receiver": false,
+      "fnv1a": "bbbfdf2a"
+    },
+    {
+      "index": 44,
+      "bytes": 3,
+      "offset": 3,
+      "delayed_receiver": false,
+      "fnv1a": "4ab0f7b7"
+    },
+    {
+      "index": 45,
+      "bytes": 4,
+      "offset": 3,
+      "delayed_receiver": false,
+      "fnv1a": "e3160fb1"
+    },
+    {
+      "index": 46,
+      "bytes": 7,
+      "offset": 3,
+      "delayed_receiver": false,
+      "fnv1a": "ff7a1276"
+    },
+    {
+      "index": 47,
+      "bytes": 31,
+      "offset": 3,
+      "delayed_receiver": false,
+      "fnv1a": "03334385"
+    },
+    {
+      "index": 48,
+      "bytes": 64,
+      "offset": 3,
+      "delayed_receiver": false,
+      "fnv1a": "dfde6ac5"
+    },
+    {
+      "index": 49,
+      "bytes": 255,
+      "offset": 3,
+      "delayed_receiver": false,
+      "fnv1a": "bdc699b8"
+    },
+    {
+      "index": 50,
+      "bytes": 784,
+      "offset": 3,
+      "delayed_receiver": false,
+      "fnv1a": "1b589dc5"
+    },
+    {
+      "index": 51,
+      "bytes": 3136,
+      "offset": 3,
+      "delayed_receiver": false,
+      "fnv1a": "1a1b02b3"
+    },
+    {
+      "index": 52,
+      "bytes": 4608,
+      "offset": 3,
+      "delayed_receiver": false,
+      "fnv1a": "6d4a45c5"
+    },
+    {
+      "index": 53,
+      "bytes": 6272,
+      "offset": 3,
+      "delayed_receiver": false,
+      "fnv1a": "51f8eb45"
+    },
+    {
+      "index": 54,
+      "bytes": 28224,
+      "offset": 3,
+      "delayed_receiver": false,
+      "fnv1a": "8f811e05"
+    },
+    {
+      "index": 55,
+      "bytes": 65536,
+      "offset": 3,
+      "delayed_receiver": true,
+      "fnv1a": "1168a496"
+    }
+  ],
+  "total_payload_bytes": 435708,
+  "guard_bytes_checked": true,
+  "source_unchanged_checked": true,
+  "host_checksum_checked": true,
+  "backpressure_tests": 2,
+  "dma_reset_recovery": true,
+  "invalid_sizes_rejected": true,
+  "cache_policy": "MMU and D-cache disabled, DSB barriers; CPU code rejects incompatible state",
+  "config_before": {
+    "0xf8000108": 122888,
+    "0xf8000170": 1053696,
+    "0xf8000240": 0,
+    "0xf8000900": 15
+  },
+  "config_after": {
+    "0xf8000170": 2098432,
+    "0xf8000240": 0,
+    "0xf8000900": 15
+  },
+  "dma_before": {
+    "0x40400000": 65538,
+    "0x40400004": 1,
+    "0x40400030": 65538,
+    "0x40400034": 1
+  },
+  "flash_written": false,
+  "hashes": {
+    "system.bit": "b165f2255bdc87f911edf92c4c65817fa2abd9c947fdf9c8a1e94be6ca137358",
+    "system.xsa": "e9997b6b179561151acff508df2908fcf1f257c9f7921788ebd3ca09c4517e51",
+    "dma_loopback.bin": "5c2a6bffa8319c519500f7267636c425093750eb0d6b51ddd4a28cf486dff6d1"
+  }
+}

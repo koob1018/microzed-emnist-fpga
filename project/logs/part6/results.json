@@ -1,0 +1,51 @@
+{
+  "status": "PASS",
+  "captured_utc": "2026-11-16T16:11:42.979197+00:00",
+  "samples": 10,
+  "final_scores_checked": 720,
+  "intermediate_int8_values_checked": 62720,
+  "max_score_error": 0.0,
+  "hardware_calls_measured": 10,
+  "warmup_calls": 2,
+  "cpu_cycles": [
+    1552559680,
+    1552516224,
+    1552571776,
+    1553173824,
+    1553168000,
+    1552539776,
+    1553150528,
+    1552509184,
+    1553122432,
+    1552472832
+  ],
+  "hybrid_cycles": [
+    344321984,
+    344307520,
+    344287680,
+    344272768,
+    344303552,
+    344276352,
+    344282048,
+    344294400,
+    344279488,
+    344266816
+  ],
+  "cpu_mean_ms": 2329.167637235416,
+  "hybrid_mean_ms": 516.433890941783,
+  "speedup": 4.510098345768675,
+  "scope": "Operator 3 MAC on PL; im2col, bias, per-channel fixed-point requantization, activation clipping and remaining operators on ARM",
+  "cache_policy": "MMU and D-cache off, I-cache on; DSB; validation overhead included",
+  "flash_written": false,
+  "config_after": {
+    "0xf8000170": 2098432,
+    "0xf8000240": 0,
+    "0xf8000900": 15
+  },
+  "hashes": {
+    "build\\part6\\emnist.bin": "32d3389d22a4dc2fc3b7456cd10114e5d9841f61d4c73123e2c7dd4623d27f87",
+    "build\\part5\\system.bit": "c4314b31e7e0ff9c299ce487c1a2f4214c330e324740ddc68b4bea30db64e64e",
+    "arm\\part6_conv.cc": "9e5cfe02d8ba22e35921060dd534ce1f8bdd1a5bffe209d7dfe9d495de010154",
+    "arm\\part6_main.cc": "d11ebd59ced95bec3d1c877c5ed6215cb24eb220b36b305d5846dcf14db85c95"
+  }
+}

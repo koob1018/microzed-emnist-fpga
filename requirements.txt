@@ -1,0 +1,4 @@
+numpy>=1.24
+pyserial>=3.5
+matplotlib>=3.7
+# Optional independent model check: pip install ai-edge-litert

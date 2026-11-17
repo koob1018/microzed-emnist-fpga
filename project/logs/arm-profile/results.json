@@ -1,0 +1,265 @@
+{
+  "status": "PASS",
+  "captured_utc": "2026-11-16T15:20:35.499954+00:00",
+  "samples": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "warmups_per_sample": 1,
+  "profiled_repeats_per_sample": 3,
+  "unprofiled_repeats_per_sample": 1,
+  "counter": "Cortex-A9 PMCCNTR / 64",
+  "cycles_per_tick": 64,
+  "timer_min_read_ticks": 0,
+  "max_output_error": 0.0,
+  "sctlr": "0x8c51878",
+  "icache_enabled": true,
+  "dcache_enabled": false,
+  "mmu_enabled": false,
+  "arm_pll_ctrl": "0x28008",
+  "arm_clk_ctrl": "0x1f000200",
+  "mean_profiled_invoke_cycles": 1541034090.6666667,
+  "mean_unprofiled_invoke_cycles": 1541031897.6,
+  "profiled_invoke_range_cycles": [
+    1541007616,
+    1541060480
+  ],
+  "profiling_difference_percent": 0.00014231156864052963,
+  "layers": [
+    {
+      "index": 0,
+      "operator": "QUANTIZE",
+      "inputs": "UINT8:1x28x28x1",
+      "outputs": "INT8:1x28x28x1",
+      "mean_cycles": 92864,
+      "median_cycles": 92864,
+      "min_cycles": 92544,
+      "max_cycles": 93120,
+      "percent_total": 0.006026083430758246,
+      "nominal_macs": 0
+    },
+    {
+      "index": 1,
+      "operator": "CONV_2D",
+      "inputs": "INT8:1x28x28x1;INT8:16x3x3x1;INT32:16",
+      "outputs": "INT8:1x14x14x16",
+      "mean_cycles": 70171076.26666667,
+      "median_cycles": 70170880,
+      "min_cycles": 70169664,
+      "max_cycles": 70173120,
+      "percent_total": 4.553505771978734,
+      "nominal_macs": 28224
+    },
+    {
+      "index": 2,
+      "operator": "DEPTHWISE_CONV_2D",
+      "inputs": "INT8:1x14x14x16;INT8:1x3x3x16;INT32:16",
+      "outputs": "INT8:1x14x14x16",
+      "mean_cycles": 53187694.93333333,
+      "median_cycles": 53186560,
+      "min_cycles": 53185408,
+      "max_cycles": 53192576,
+      "percent_total": 3.451428833110616,
+      "nominal_macs": 28224
+    },
+    {
+      "index": 3,
+      "operator": "CONV_2D",
+      "inputs": "INT8:1x14x14x16;INT8:32x3x3x16;INT32:32",
+      "outputs": "INT8:1x14x14x32",
+      "mean_cycles": 1228616392.5333333,
+      "median_cycles": 1228616576,
+      "min_cycles": 1228612480,
+      "max_cycles": 1228619904,
+      "percent_total": 79.72674971790025,
+      "nominal_macs": 903168
+    },
+    {
+      "index": 4,
+      "operator": "DEPTHWISE_CONV_2D",
+      "inputs": "INT8:1x14x14x32;INT8:1x3x3x32;INT32:32",
+      "outputs": "INT8:1x7x7x32",
+      "mean_cycles": 26532142.933333334,
+      "median_cycles": 26531392,
+      "min_cycles": 26530752,
+      "max_cycles": 26533952,
+      "percent_total": 1.7217103173788495,
+      "nominal_macs": 14112
+    },
+    {
+      "index": 5,
+      "operator": "CONV_2D",
+      "inputs": "INT8:1x7x7x32;INT8:64x1x1x32;INT32:64",
+      "outputs": "INT8:1x7x7x64",
+      "mean_cycles": 153785531.73333332,
+      "median_cycles": 153785408,
+      "min_cycles": 153785216,
+      "max_cycles": 153786048,
+      "percent_total": 9.979372465848835,
+      "nominal_macs": 100352
+    },
+    {
+      "index": 6,
+      "operator": "MEAN",
+      "inputs": "INT8:1x7x7x64;INT32:2",
+      "outputs": "INT8:1x64",
+      "mean_cycles": 8199176.533333333,
+      "median_cycles": 8199680,
+      "min_cycles": 8197632,
+      "max_cycles": 8199808,
+      "percent_total": 0.532056791150304,
+      "nominal_macs": 0
+    },
+    {
+      "index": 7,
+      "operator": "FULLY_CONNECTED",
+      "inputs": "INT8:1x64;INT8:36x64;INT32:36",
+      "outputs": "INT8:1x36",
+      "mean_cycles": 367291.73333333334,
+      "median_cycles": 367232,
+      "min_cycles": 367168,
+      "max_cycles": 367552,
+      "percent_total": 0.023834108249638997,
+      "nominal_macs": 2304
+    },
+    {
+      "index": 8,
+      "operator": "SOFTMAX",
+      "inputs": "INT8:1x36",
+      "outputs": "INT8:1x36",
+      "mean_cycles": 49988.26666666667,
+      "median_cycles": 55936,
+      "min_cycles": 27136,
+      "max_cycles": 69888,
+      "percent_total": 0.0032438131621761366,
+      "nominal_macs": 0
+    },
+    {
+      "index": 9,
+      "operator": "DEQUANTIZE",
+      "inputs": "INT8:1x36",
+      "outputs": "FLOAT32:1x36",
+      "mean_cycles": 18444.8,
+      "median_cycles": 18432,
+      "min_cycles": 17984,
+      "max_cycles": 18944,
+      "percent_total": 0.001196910575289129,
+      "nominal_macs": 0
+    }
+  ],
+  "totals": [
+    {
+      "sample": 0,
+      "repeat": 0,
+      "cycles": 1541050304
+    },
+    {
+      "sample": 0,
+      "repeat": 1,
+      "cycles": 1541054528
+    },
+    {
+      "sample": 0,
+      "repeat": 2,
+      "cycles": 1541060480
+    },
+    {
+      "sample": 0,
+      "repeat": 3,
+      "cycles": 1541057344
+    },
+    {
+      "sample": 1,
+      "repeat": 0,
+      "cycles": 1541046528
+    },
+    {
+      "sample": 1,
+      "repeat": 1,
+      "cycles": 1541036928
+    },
+    {
+      "sample": 1,
+      "repeat": 2,
+      "cycles": 1541045056
+    },
+    {
+      "sample": 1,
+      "repeat": 3,
+      "cycles": 1541033664
+    },
+    {
+      "sample": 2,
+      "repeat": 0,
+      "cycles": 1541012864
+    },
+    {
+      "sample": 2,
+      "repeat": 1,
+      "cycles": 1541011776
+    },
+    {
+      "sample": 2,
+      "repeat": 2,
+      "cycles": 1541016448
+    },
+    {
+      "sample": 2,
+      "repeat": 3,
+      "cycles": 1541007616
+    },
+    {
+      "sample": 3,
+      "repeat": 0,
+      "cycles": 1541012672
+    },
+    {
+      "sample": 3,
+      "repeat": 1,
+      "cycles": 1541024384
+    },
+    {
+      "sample": 3,
+      "repeat": 2,
+      "cycles": 1541015296
+    },
+    {
+      "sample": 3,
+      "repeat": 3,
+      "cycles": 1541018176
+    },
+    {
+      "sample": 4,
+      "repeat": 0,
+      "cycles": 1541037120
+    },
+    {
+      "sample": 4,
+      "repeat": 1,
+      "cycles": 1541043008
+    },
+    {
+      "sample": 4,
+      "repeat": 2,
+      "cycles": 1541040192
+    },
+    {
+      "sample": 4,
+      "repeat": 3,
+      "cycles": 1541046464
+    }
+  ],
+  "limitations": [
+    "Five samples only; not full dataset board accuracy.",
+    "Invoke timing excludes setup, input copy, UART output and host transfer.",
+    "Profiling callbacks remain present but return immediately in unprofiled runs.",
+    "Warm-up means repeated invocation; it does not imply caches are enabled.",
+    "Each measurement must be shorter than 2^32 PMU ticks; cycles are authoritative, no assumed clock-to-seconds conversion.",
+    "Nominal MAC counts include zero-padding positions; implementation may skip these."
+  ],
+  "binary_sha256": "d6aa3b1a89827f1674d33b4f38f3de4619072274d3a33d321db815f12eb65da1",
+  "model_sha256": "ab692fae141d25b0decb97713e0cc413e26697739e34cefebd273d00105c0aca"
+}

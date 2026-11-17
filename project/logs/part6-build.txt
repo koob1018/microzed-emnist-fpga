@@ -1,0 +1,2 @@
+D:/software/AMD/2025.2/gnu/aarch32/nt/gcc-arm-none-eabi/x86_64-oesdk-mingw32/usr/bin/arm-xilinx-eabi/../../libexec/arm-xilinx-eabi/gcc/arm-xilinx-eabi/13.3.0/ld.exe: warning: libc_a-ssputs_r.o: missing .note.GNU-stack section implies executable stack
+D:/software/AMD/2025.2/gnu/aarch32/nt/gcc-arm-none-eabi/x86_64-oesdk-mingw32/usr/bin/arm-xilinx-eabi/../../libexec/arm-xilinx-eabi/gcc/arm-xilinx-eabi/13.3.0/ld.exe: NOTE: This behaviour is deprecated and will be removed in a future version of the linker
