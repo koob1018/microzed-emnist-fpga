@@ -5,8 +5,9 @@ root=Path(__file__).resolve().parents[1]
 source=root/'source/project_dnns_cpp_code/project_dnns_cpp_code'
 model=source/'st_emnist_cnn';tflm=source/'tflite-micro';micro=tflm/'tensorflow/lite/micro'
 profile='--profile' in sys.argv
-part6='--part6' in sys.argv
-out=root/('build/part6' if part6 else 'build/arm-profile' if profile else 'build/arm-emnist');out.mkdir(parents=True,exist_ok=True)
+demo='--demo' in sys.argv
+part6=demo or '--part6' in sys.argv
+out=root/('build/demo' if demo else 'build/part6' if part6 else 'build/arm-profile' if profile else 'build/arm-emnist');out.mkdir(parents=True,exist_ok=True)
 tools=Path('D:/software/AMD/2025.2/gnu/aarch32/nt/gcc-arm-none-eabi/bin')
 arch=['-mcpu=cortex-a9','-marm','-mfloat-abi=soft','-mno-unaligned-access']
 common=arch+['-O2','-g','-fno-builtin','-ffunction-sections','-fdata-sections','-fno-unwind-tables']
@@ -17,6 +18,7 @@ cpp=common+['-std=c++17','-fno-rtti','-fno-exceptions','-fno-threadsafe-statics'
 folders=['','arena_allocator','c','memory_planner','schema','kernels/internal',
  'kernels/internal/reference','kernels/internal/reference/integer_ops','kernels']
 files=[root/('arm/profile_main.cc' if profile else 'arm/main.cc'),root/'arm/port.c',root/'arm/start.S']
+if demo: cpp.append('-DEMNiST_DEMO')
 if part6:
  exec((root/'scripts/part6/overlay.py').read_text())
  cpp += ['-I'+str(root/'arm')]
@@ -40,7 +42,7 @@ command=[str(tools/'arm-none-eabi-g++.exe'),*arch,'-nostartfiles','@'+str(rsp),
  '-Wl,-T,'+str(root/'arm/ram.ld'),'-Wl,--gc-sections','-Wl,--build-id=none',
  '-Wl,-Map,'+str(out/'emnist.map'),'-o',str(elf),'-lm']
 link=subprocess.run(command,capture_output=True,text=True)
-(root/('logs/part6-build.txt' if part6 else 'logs/arm-profile-build.txt' if profile else 'logs/arm-emnist-build.txt')).write_text(link.stdout+link.stderr,encoding='utf-8')
+(root/('logs/demo-build.txt' if demo else 'logs/part6-build.txt' if part6 else 'logs/arm-profile-build.txt' if profile else 'logs/arm-emnist-build.txt')).write_text(link.stdout+link.stderr,encoding='utf-8')
 if link.returncode:raise RuntimeError(link.stdout+link.stderr)
 subprocess.run([str(tools/'arm-none-eabi-objcopy.exe'),'-O','binary',str(elf),str(binary)],check=True)
 subprocess.run([str(tools/'arm-none-eabi-size.exe'),str(elf)],check=True)

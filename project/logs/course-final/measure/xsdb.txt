@@ -1,0 +1,18 @@
+PL signature: E000A068:   354D4143
+E000A06C:   50415254
+
+STOP pc: 10000054
+ RETURN r0: 00000000
+
+bad option '-value': -target-id -defs -nvlist -format-result -no-bits -access-mode -help
+    while executing
+"error "bad option '$arg': [join $optnames]""
+    (procedure "::xsdb::get_options" line 45)
+    invoked from within
+"::xsdb::get_options args $options 0"
+    (procedure "rrd" line 11)
+    invoked from within
+"rrd -value pc"
+    invoked from within
+"if {[rrd -value pc] != $return_addr || [rrd -value r0] != 0} {error "Application did not return success"}"
+    (file "<workspace>\project\scripts\part6\course_jtag.tcl" line 27)

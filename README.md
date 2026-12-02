@@ -1,5 +1,8 @@
 # MicroZed EMNIST FPGA accelerator
 
+
+Run the standalone JTAG demo with `python project/scripts/part6/course_jtag.py demo` after building with `--demo`. See the [course demonstration and measurements](project/COURSE_DEMO.md).
+
 A working ARM + FPGA inference project for the MicroZed XC7Z020. A signed matrix MAC core accelerates the second regular convolution in the supplied EMNIST network. The ARM runs the remaining TensorFlow Lite Micro operators and handles bias, per-channel integer requantization and activation clipping.
 
 ## Verified results

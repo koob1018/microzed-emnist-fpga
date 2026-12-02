@@ -21,7 +21,7 @@ namespace sample4 {
 
 // PMCR.D divides PMCCNTR by 64; individual measurements must be < 2^32 ticks.
 // No UART output occurs between the start and end of an Invoke measurement.
-static uint32_t ticks() {
+uint32_t ticks() {
   uint32_t value;
   asm volatile("isb\n mrc p15, 0, %0, c9, c13, 0" : "=r"(value) :: "memory");
   return value;
@@ -58,6 +58,36 @@ namespace sample9 {
 extern bool part6_enabled;
 extern unsigned part6_calls,part6_errors,part6_compared;
 bool part6_dma_init();void part6_dma_stop();
+extern bool check_reference, measure_stages;
+extern unsigned pack_ticks, transfer_ticks, finish_ticks;
+
+#ifdef EMNiST_DEMO
+// JTAG may select 2 (course measurements) or 3 (paired validation) before entry.
+extern "C" { volatile unsigned demo_mode = 1; }
+
+static int run_batch(tflite::MicroInterpreter& interpreter, const void* const* samples,
+                     TfLiteTensor* input, TfLiteTensor* output, bool accelerated) {
+  float scores[10][36];
+  part6_enabled = accelerated;
+  part6_calls = pack_ticks = transfer_ticks = finish_ticks = 0;
+  const unsigned start = ticks();
+  for (unsigned sample = 0; sample < 10; ++sample) {
+    memcpy(input->data.data, samples[sample], 784);
+    if (interpreter.Invoke() != kTfLiteOk || part6_errors) return 20;
+    memcpy(scores[sample], output->data.f, sizeof(scores[sample]));
+  }
+  const unsigned elapsed = ticks() - start;
+  if (part6_calls != (accelerated ? 10u : 0u)) return 21;
+  printf("BATCH,%u,%u,%u,%u,%u,%u,%u\n", accelerated, measure_stages,
+         elapsed, part6_calls, pack_ticks, transfer_ticks, finish_ticks);
+  for (int sample = 0; sample < 10; ++sample) {
+    printf("OUTPUT,%d", sample);
+    for (float score : scores[sample]) printf(",%.9g", (double)score);
+    printf("\n");
+  }
+  return 0;
+}
+#endif
 extern "C" int arm_main(){
  setvbuf(stdout,nullptr,_IONBF,0);printf("PART6_START\n");
  if(!part6_dma_init()){printf("FAIL,DMA_INIT\n");return 10;}
@@ -70,6 +100,24 @@ extern "C" int arm_main(){
  auto* input=interpreter.input(0);auto* output=interpreter.output(0);
  if(input->bytes!=784 || output->type!=kTfLiteFloat32 || output->bytes!=144)return 12;
  const void* samples[]={input_data,sample1::input_data,sample2::input_data,sample3::input_data,sample4::input_data,sample5::input_data,sample6::input_data,sample7::input_data,sample8::input_data,sample9::input_data};
+#ifdef EMNiST_DEMO
+ if (demo_mode != 3) {
+   check_reference = false;
+   int result = run_batch(interpreter, samples, input, output, true);
+   if (demo_mode == 2 && !result) {
+     result = run_batch(interpreter, samples, input, output, false); // Warm CPU too.
+     for (int repeat = 0; repeat < 5 && !result; ++repeat) {
+       result = run_batch(interpreter, samples, input, output, true);
+       if (!result) result = run_batch(interpreter, samples, input, output, false);
+     }
+     measure_stages = true;
+     if (!result) result = run_batch(interpreter, samples, input, output, true);
+   }
+   part6_dma_stop();
+   if (!result) printf("DEMO_PASS\n");
+   return result;
+ }
+#endif
  float baseline[36];
  // Warm both paths; restore input before every Invoke because the arena aliases it.
  for(int mode=0;mode<2;++mode){part6_enabled=mode;memcpy(input->data.data,samples[0],784);if(interpreter.Invoke()!=kTfLiteOk)return 13;}
